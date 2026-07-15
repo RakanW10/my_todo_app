@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:my_todo_app/features/todos/presentation/screens/todos_screen.dart';
+
+import 'package:my_todo_app/core/presentation/app_router.dart';
+import 'package:my_todo_app/core/presentation/theme/app_colors.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,11 +12,13 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       title: 'Flutter Demo',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: TodosScreen(),
+      theme: AppColors.lightTheme,
+      darkTheme: AppColors.darkTheme,
+      themeMode: ThemeMode.light,
+      routerConfig: AppRouter.routerConfig(),
     );
   }
 }

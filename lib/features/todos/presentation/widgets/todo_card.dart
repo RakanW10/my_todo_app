@@ -3,16 +3,20 @@ import 'package:my_todo_app/features/todos/domain/entities/todo.dart';
 
 class TodoCard extends StatelessWidget {
   final Todo todo;
-  const TodoCard({super.key, required this.todo});
+  void Function()? onTap;
+  TodoCard({super.key, required this.todo, this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return Card(
       child: ListTile(
-        title: Text(todo.title),
-        subtitle: Text(todo.description),
-        trailing: Icon(Icons.check_circle_outline),
-        onTap: () => print('Tapped on todo ${todo.title}'),
+        title: Text(todo.title, style: TextStyle(color: Theme.of(context).colorScheme.primary)),
+        subtitle: Text(todo.description, style: TextStyle(color: Theme.of(context).colorScheme.secondary)),
+        trailing: Icon(
+          todo.isDone ? Icons.check_circle : Icons.check_box_outline_blank,
+          color: Theme.of(context).colorScheme.secondary,
+        ),
+        onTap: onTap,
       ),
     );
   }
